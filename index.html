@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المكتبة القانونية - المحامي السوداني</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a3a2a;
+            --secondary-color: #c19a6b;
+            --accent-color: #8e1c1c;
+            --light-color: #f8f5f0;
+            --dark-color: #2c2c2c;
+            --gray-color: #6c757d;
+            --success-color: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* تنسيق الهيدر */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        /* قسم المكتبة */
+        .library-section {
+            padding: 2rem 0;
+        }
+        
+        .library-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+        
+        .search-box {
+            display: flex;
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .search-box input {
+            padding: 0.8rem 1rem;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        
+        .view-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .view-btn {
+            padding: 0.5rem;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .view-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Advanced Filter */
+        .advanced-filter {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .filter-section h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .filter-section select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        /* Documents Grid */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .document-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .document-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .doc-icon {
+            background: var(--light-color);
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .doc-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .doc-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .doc-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .doc-actions {
+            display: flex;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn-icon {
+            flex: 1;
+            padding: 0.8rem;
+            background: none;
+            border: none;
+            border-right: 1px solid #eee;
+            cursor: pointer;
+            color: var(--dark-color);
+            transition: background 0.3s;
+        }
+        
+        .btn-icon:last-child {
+            border-right: none;
+        }
+        
+        .btn-icon:hover {
+            background: var(--light-color);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 0.5rem;
+        }
+        
+        .page-btn {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .page-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        /* Upload Form */
+        .upload-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+        }
+        
+        .categories-checkbox {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0f281c;
+        }
+        
+        .btn-secondary {
+            background-color: var(--gray-color);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .advanced-filter {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories-checkbox {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-img">ش</div>
+                <h1>المحامي السوداني</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="library-section">
+            <div class="library-header">
+                <h2>المكتبة القانونية</h2>
+                <button class="btn btn-primary" id="showUploadForm">
+                    <i class="fas fa-plus"></i> رفع مستند جديد
+                </button>
+            </div>
+            
+            <!-- نموذج رفع المستندات (مخفي initially) -->
+            <div class="upload-form" id="uploadForm" style="display: none;">
+                <h2>رفع مستند جديد</h2>
+                
+                <form id="document-upload">
+                    <div class="form-group">
+                        <label for="doc-type">نوع المستند</label>
+                        <select id="doc-type" required>
+                            <option value="">اختر نوع المستند</option>
+                            <option value="law">قانون</option>
+                            <option value="constitution">دستور</option>
+                            <option value="template">نموذج قانوني</option>
+                            <option value="memo">مذكرة</option>
+                            <option value="lawsuit">دعوى</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="doc-title">عنوان المستند</label>
+                        <input type="text" id="doc-title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="doc-description">وصف المستند</label>
+                        <textarea id="doc-description" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="doc-file">رفع الملف</label>
+                        <input type="file" id="doc-file" accept=".pdf,.doc,.docx,.txt" required>
+                        <small>الصيغ المسموحة: PDF, Word, Text</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="doc-tags">الكلمات المفتاحية</label>
+                        <input type="text" id="doc-tags" placeholder="أدخل الكلمات المفتاحية مفصولة بفواصل">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>التصنيفات</label>
+                        <div class="categories-checkbox">
+                            <label><input type="checkbox" name="category" value="civil"> مدني</label>
+                            <label><input type="checkbox" name="category" value="criminal"> جنائي</label>
+                            <label><input type="checkbox" name="category" value="commercial"> تجاري</label>
+                            <label><input type="checkbox" name="category" value="family"> أحوال شخصية</label>
+                            <label><input type="checkbox" name="category" value="financial"> مالي</label>
+                            <label><input type="checkbox" name="category" value="constitutional"> دستوري</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">رفع المستند</button>
+                        <button type="reset" class="btn btn-secondary">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Advanced Filter -->
+            <div class="advanced-filter">
+                <div class="filter-section">
+                    <h4>التصنيف الأساسي</h4>
+                    <select id="main-category">
+                        <option value="">اختر التصنيف الرئيسي</option>
+                        <option value="constitutional">قوانين دستورية</option>
+                        <option value="civil">قوانين مدنية</option>
+                        <option value="criminal">قوانين جنائية</option>
+                        <option value="commercial">قوانين تجارية</option>
+                    </select>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>التصنيف الفرعي</h4>
+                    <select id="sub-category" disabled>
+                        <option value="">اختر التصنيف الفرعي</option>
+                    </select>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>سنة الصدور</h4>
+                    <select id="year">
+                        <option value="">اختر السنة</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                    </select>
+                </div>
+                
+                <div class="filter-section">
+                    <h4>حالة المستند</h4>
+                    <select id="status">
+                        <option value="">جميع الحالات</option>
+                        <option value="active">نافذ</option>
+                        <option value="amended">معدل</option>
+                        <option value="cancelled">ملغي</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Search and View Options -->
+            <div class="search-header">
+                <div class="search-box">
+                    <input type="text" placeholder="ابحث في النصوص القانونية...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="view-options">
+                    <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                    <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+            
+            <!-- Documents Grid -->
+            <div class="documents-grid">
+                <div class="document-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="doc-content">
+                        <h3>نموذج دعوى مدنية</h3>
+                        <p>نموذج جاهز لدعوى مدنية يمكن تخصيصها حسب طبيعة القضية</p>
+                        <div class="doc-meta">
+                            <span class="doc-type">نموذج قانوني</span>
+                            <span class="doc-date">2023-08-15</span>
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-icon" title="معاينة"><i class="fas fa-eye"></i></button>
+                        <button class="btn-icon" title="تحميل"><i class="fas fa-download"></i></button>
+                    </div>
+                </div>
+                
+                <div class="document-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="doc-content">
+                        <h3>القانون المدني السوداني</h3>
+                        <p>القانون المدني لجمهورية السودان مع آخر التعديلات</p>
+                        <div class="doc-meta">
+                            <span class="doc-type">قانون</span>
+                            <span class="doc-date">2022-12-01</span>
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-icon" title="معاينة"><i class="fas fa-eye"></i></button>
+                        <button class="btn-icon" title="تحميل"><i class="fas fa-download"></i></button>
+                    </div>
+                </div>
+                
+                <div class="document-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="doc-content">
+                        <h3>نموذج مذكرة دفاع</h3>
+                        <p>نموذج متكامل لمذكرة دفاع في القضايا الجنائية</p>
+                        <div class="doc-meta">
+                            <span class="doc-type">نموذج قانوني</span>
+                            <span class="doc-date">2023-05-20</span>
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-icon" title="معاينة"><i class="fas fa-eye"></i></button>
+                        <button class="btn-icon" title="تحميل"><i class="fas fa-download"></i></button>
+                    </div>
+                </div>
+                
+                <div class="document-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <div class="doc-content">
+                        <h3>الدستور السوداني</h3>
+                        <p>دستور جمهورية السودان الانتقالي لسنة 2005 مع التعديلات</p>
+                        <div class="doc-meta">
+                            <span class="doc-type">دستور</span>
+                            <span class="doc-date">2019-08-17</span>
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-icon" title="معاينة"><i class="fas fa-eye"></i></button>
+                        <button class="btn-icon" title="تحميل"><i class="fas fa-download"></i></button>
+                    </div>
+                </div>
+                
+                <div class="document-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <div class="doc-content">
+                        <h3>نموذج عقد عمل</h3>
+                        <p>نموذج عقد عمل متكامل وفقاً لقانون العمل السوداني</p>
+                        <div class="doc-meta">
+                            <span class="doc-type">نموذج عقد</span>
+                            <span class="doc-date">2023-02-10</span>
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-icon" title="معاينة"><i class="fas fa-eye"></i></button>
+                        <button class="btn-icon" title="تحميل"><i class="fas fa-download"></i></button>
+                    </div>
+                </div>
+                
+                <div class="document-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="doc-content">
+                        <h3>قانون الإجراءات المدنية</h3>
+                        <p>قانون الإجراءات المدنية السوداني لسنة 1983 مع التعديلات</p>
+                        <div class="doc-meta">
+                            <span class="doc-type">قانون</span>
+                            <span class="doc-date">2020-07-05</span>
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-icon" title="معاينة"><i class="fas fa-eye"></i></button>
+                        <button class="btn-icon" title="تحميل"><i class="fas fa-download"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn">السابق</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">التالي</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // إظهار/إخفاء نموذج الرفع
+            const showUploadFormBtn = document.getElementById('showUploadForm');
+            const uploadForm = document.getElementById('uploadForm');
+            
+            showUploadFormBtn.addEventListener('click', function() {
+                if (uploadForm.style.display === 'none') {
+                    uploadForm.style.display = 'block';
+                    showUploadFormBtn.innerHTML = '<i class="fas fa-times"></i> إلغاء الرفع';
+                } else {
+                    uploadForm.style.display = 'none';
+                    showUploadFormBtn.innerHTML = '<i class="fas fa-plus"></i> رفع مستند جديد';
+                }
+            });
+            
+            // تغيير طريقة العرض (grid/list)
+            const viewButtons = document.querySelectorAll('.view-btn');
+            const documentsGrid = document.querySelector('.documents-grid');
+            
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    viewButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    if (this.dataset.view === 'list') {
+                        documentsGrid.style.gridTemplateColumns = '1fr';
+                    } else {
+                        documentsGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(300px, 1fr))';
+                    }
+                });
+            });
+            
+            // تفعيل التصنيفات الفرعية عند اختيار التصنيف الرئيسي
+            const mainCategory = document.getElementById('main-category');
+            const subCategory = document.getElementById('sub-category');
+            
+            mainCategory.addEventListener('change', function() {
+                if (this.value) {
+                    subCategory.disabled = false;
+                    // هنا يمكن إضافة AJAX لتحميل التصنيفات الفرعية من الخادم
+                } else {
+                    subCategory.disabled = true;
+                }
+            });
+            
+            // معالجة نموذج الرفع
+            const documentUploadForm = document.getElementById('document-upload');
+            
+            documentUploadForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // هنا يمكن إضافة كود إرسال البيانات إلى الخادم
+                alert('تم رفع المستند بنجاح!');
+                uploadForm.style.display = 'none';
+                showUploadFormBtn.innerHTML = '<i class="fas fa-plus"></i> رفع مستند جديد';
+                documentUploadForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
